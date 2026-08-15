@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account information and role",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "studentId": { "type": "string" },
+        "nationalCode": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "membershipNumber": { "type": "string" },
+        "membershipExpiry": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "fullName", "email", "role", "membershipNumber"]
+    },
+    "Book": {
+      "title": "Book",
+      "description": "Library book details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "authorName": { "type": "string" },
+        "genreId": { "type": "string" },
+        "genreName": { "type": "string" },
+        "publisherName": { "type": "string" },
+        "publicationYear": { "type": "number" },
+        "isbn": { "type": "string" },
+        "pages": { "type": "number" },
+        "summary": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "rating": { "type": "number" },
+        "borrowCount": { "type": "number" },
+        "totalCopies": { "type": "number" },
+        "availableCopies": { "type": "number" },
+        "shelfLocation": { "type": "string" }
+      },
+      "required": ["id", "title", "authorName", "genreId", "isbn"]
+    },
+    "Loan": {
+      "title": "Loan",
+      "description": "Book borrowing record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "copyBarcode": { "type": "string" },
+        "loanDate": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "returnDate": { "type": ["string", "null"] },
+        "renewCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "returned", "overdue"] },
+        "fineAmount": { "type": "number" }
+      },
+      "required": ["id", "userId", "bookId", "loanDate", "dueDate", "status"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Book reservation record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "reserveDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "ready", "cancelled", "fulfilled"] },
+        "queuePosition": { "type": "number" }
+      },
+      "required": ["id", "userId", "bookId", "reserveDate", "status"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Book review and rating",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "isApproved": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "bookId", "rating", "comment"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "entity": "UserProfile",
+      "description": "Collection of registered users"
+    },
+    "books": {
+      "entity": "Book",
+      "description": "Catalog of all library books"
+    },
+    "loans": {
+      "entity": "Loan",
+      "description": "Loan records"
+    },
+    "reservations": {
+      "entity": "Reservation",
+      "description": "Book reservations"
+    },
+    "reviews": {
+      "entity": "Review",
+      "description": "Book user reviews"
+    }
+  }
+}

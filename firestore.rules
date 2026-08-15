@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ---------------------------------------------------------------------------
+    // Ketabino security model:
+    // All application reads/writes go through the Node/Express API (server).
+    // The browser must NOT talk to Firestore directly for library state.
+    // Deploy these rules in Firebase Console after deploying the app.
+    // Server access should use Firebase Admin SDK (service account).
+    // ---------------------------------------------------------------------------
+
+    // Public catalog (optional read-only for future static clients). Writes denied.
+    match /books/{bookId} {
+      allow read: if false;
+      allow write: if false;
+    }
+    match /genres/{genreId} {
+      allow read: if false;
+      allow write: if false;
+    }
+    match /authors/{authorId} {
+      allow read: if false;
+      allow write: if false;
+    }
+    match /publishers/{pubId} {
+      allow read: if false;
+      allow write: if false;
+    }
+
+    // Sensitive collections — never from the client SDK / browser.
+    match /users/{userId} {
+      allow read, write: if false;
+    }
+    match /loans/{loanId} {
+      allow read, write: if false;
+    }
+    match /reservations/{resId} {
+      allow read, write: if false;
+    }
+    match /favorites/{favId} {
+      allow read, write: if false;
+    }
+    match /fines/{fineId} {
+      allow read, write: if false;
+    }
+    match /payments/{payId} {
+      allow read, write: if false;
+    }
+    match /notifications/{notifId} {
+      allow read, write: if false;
+    }
+    match /reviews/{revId} {
+      allow read, write: if false;
+    }
+
+    // Main shared state document used by the server — client access denied.
+    match /system_data/{docId} {
+      allow read, write: if false;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
